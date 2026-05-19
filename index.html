@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>readbyPP — แนะนำหนังสือดี</title>
+  <meta name="description" content="รวบรวมหนังสือน่าอ่านพร้อมรีวิวโดย PP">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <span class="logo-read">read</span><span class="logo-by">by</span><span class="logo-pp">PP</span>
+    </a>
+
+    <div class="nav-search">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง แท็ก...">
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <div class="theme-switcher">
+        <button class="theme-btn" data-theme="light" title="Light">☀️</button>
+        <button class="theme-btn" data-theme="dark" title="Dark">🌙</button>
+        <button class="theme-btn" data-theme="warm" title="Warm">🌅</button>
+        <button class="theme-btn" data-theme="ocean" title="Ocean">🌊</button>
+      </div>
+      <a href="admin.html" class="admin-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M20 21a8 8 0 0 0-16 0"/>
+        </svg>
+        Admin
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>หนังสือดีที่ <span>คัดสรรแล้ว</span></h1>
+  <p>รวบรวมหนังสือน่าอ่านพร้อมรีวิวโดย PP เพื่อเป็นแนวทางการอ่านของทุกคน</p>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-section">
+  <div class="genre-tabs" id="genreTabs">
+    <!-- Rendered by JS -->
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main-content">
+  <div class="books-meta">
+    <span class="books-count" id="booksCount">0 เล่ม</span>
+  </div>
+  <div class="books-grid" id="booksGrid">
+    <!-- Rendered by JS -->
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="ปิด">✕</button>
+    <div class="modal-inner">
+      <div class="modal-cover">
+        <img id="modalCover" src="" alt="book cover" style="display:none">
+        <div class="modal-cover-placeholder" id="modalCoverFallback">
+          <span>📚</span><span>ไม่มีรูปปก</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="modalGenreBadge" class="genre-badge modal-genre"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-author" id="modalAuthor"></p>
+        <div class="modal-rating" id="modalRating"></div>
+        <hr class="modal-divider">
+        <p class="modal-desc" id="modalDescription"></p>
+        <div class="modal-tags" id="modalTags"></div>
+        <p class="modal-date" id="modalDate"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>สร้างด้วย ❤️ โดย <span>PP</span> &nbsp;·&nbsp; readbyPP &copy; 2024</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

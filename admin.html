@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — readbyPP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+
+<!-- LOGIN OVERLAY -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div class="login-icon">🔐</div>
+    <h2>Admin Login</h2>
+    <p>กรอกรหัสผ่านเพื่อเข้าสู่หน้าจัดการ</p>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label class="form-label" for="loginPassword">รหัสผ่าน</label>
+        <input class="form-input" type="password" id="loginPassword"
+               placeholder="กรอกรหัสผ่าน" autocomplete="current-password" autofocus>
+      </div>
+      <div class="error-msg" id="loginError"></div>
+      <button type="submit" class="btn-primary" style="margin-top:16px">เข้าสู่ระบบ</button>
+    </form>
+
+    <p style="font-size:0.78rem;color:var(--text-light);margin-top:20px">
+      รหัสผ่านเริ่มต้น: <code style="background:var(--surface-alt);padding:2px 6px;border-radius:4px;font-size:0.85rem">readbyPP2024</code>
+    </p>
+
+    <div style="margin-top:16px">
+      <a href="index.html" style="font-size:0.85rem;color:var(--accent)">← กลับหน้าหลัก</a>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none">
+
+  <!-- HEADER -->
+  <header class="admin-header">
+    <a href="index.html" class="logo">
+      <span class="logo-read">read</span><span class="logo-by">by</span><span class="logo-pp">PP</span>
+    </a>
+    <span class="admin-badge">⚙️ Admin</span>
+
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+      <div class="theme-switcher">
+        <button class="theme-btn" data-theme="light" title="Light">☀️</button>
+        <button class="theme-btn" data-theme="dark" title="Dark">🌙</button>
+        <button class="theme-btn" data-theme="warm" title="Warm">🌅</button>
+        <button class="theme-btn" data-theme="ocean" title="Ocean">🌊</button>
+      </div>
+      <button class="back-btn" onclick="logout()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        ออกจากระบบ
+      </button>
+      <a href="index.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        หน้าหลัก
+      </a>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="admin-body">
+
+    <!-- STATS -->
+    <div class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label">หนังสือทั้งหมด</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statGenres">0</div>
+        <div class="stat-label">หมวดหมู่</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statTop">-</div>
+        <div class="stat-label">คะแนนสูงสุด</div>
+      </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="admin-grid">
+
+      <!-- FORM PANEL -->
+      <div class="panel" style="position:sticky;top:90px">
+        <div class="panel-header">
+          <h3 id="formTitle">📝 เพิ่มหนังสือใหม่</h3>
+        </div>
+        <div class="panel-body">
+          <form id="bookForm" onsubmit="handleSubmit(event)">
+
+            <!-- Title -->
+            <div class="form-group">
+              <label class="form-label" for="fieldTitle">ชื่อหนังสือ *</label>
+              <input class="form-input" type="text" id="fieldTitle" placeholder="เช่น Atomic Habits" required>
+            </div>
+
+            <!-- Author -->
+            <div class="form-group">
+              <label class="form-label" for="fieldAuthor">ผู้แต่ง</label>
+              <input class="form-input" type="text" id="fieldAuthor" placeholder="เช่น James Clear">
+            </div>
+
+            <!-- Genre -->
+            <div class="form-group">
+              <label class="form-label" for="fieldGenre">หมวดหมู่</label>
+              <select class="form-input form-select" id="fieldGenre">
+                <option value="self-dev">🌱 พัฒนาตนเอง</option>
+                <option value="fiction">📖 นิยาย</option>
+                <option value="business">💼 ธุรกิจ</option>
+                <option value="science">🔬 วิทยาศาสตร์</option>
+                <option value="history">🏛️ ประวัติศาสตร์</option>
+                <option value="technology">💻 เทคโนโลยี</option>
+                <option value="psychology">🧠 จิตวิทยา</option>
+                <option value="philosophy">💭 ปรัชญา</option>
+                <option value="other">📚 อื่นๆ</option>
+              </select>
+            </div>
+
+            <!-- Rating -->
+            <div class="form-group">
+              <label class="form-label">คะแนน</label>
+              <div class="star-rating-input" id="starRatingInput">
+                <span class="star-input" data-val="1">★</span>
+                <span class="star-input" data-val="2">★</span>
+                <span class="star-input" data-val="3">★</span>
+                <span class="star-input" data-val="4">★</span>
+                <span class="star-input" data-val="5">★</span>
+              </div>
+            </div>
+
+            <!-- Cover Image -->
+            <div class="form-group">
+              <label class="form-label">รูปปกหนังสือ</label>
+              <div class="img-input-row">
+                <div class="img-input-col">
+                  <input class="form-input" type="url" id="fieldCoverUrl" placeholder="https://... (URL รูปภาพ)">
+                  <p class="hint">หรืออัปโหลดรูปจากเครื่อง</p>
+                  <input type="file" id="fieldCoverFile" accept="image/*" style="font-size:0.82rem;margin-top:6px;color:var(--text-muted)">
+                </div>
+                <div class="img-preview" id="coverPreview">📚</div>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+              <label class="form-label" for="fieldDescription">รีวิว / คำแนะนำ</label>
+              <textarea class="form-input form-textarea" id="fieldDescription"
+                placeholder="เขียนรีวิวหนังสือ บอกว่าดีอย่างไร เหมาะกับใคร..."></textarea>
+            </div>
+
+            <!-- Tags -->
+            <div class="form-group">
+              <label class="form-label" for="fieldTags">แท็ก <span style="font-weight:400;color:var(--text-light)">(คั่นด้วยจุลภาค)</span></label>
+              <input class="form-input" type="text" id="fieldTags" placeholder="เช่น นิสัย, พัฒนาตนเอง, ต้องอ่าน">
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="submitBtn">เพิ่มหนังสือ</button>
+              <button type="button" class="btn-secondary" id="cancelEdit" style="display:none" onclick="resetForm()">ยกเลิก</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- TABLE PANEL -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>📚 หนังสือทั้งหมด</h3>
+        </div>
+        <div class="books-table-wrap">
+          <table class="books-table">
+            <thead>
+              <tr>
+                <th>หนังสือ</th>
+                <th>หมวดหมู่</th>
+                <th>คะแนน</th>
+                <th>วันที่เพิ่ม</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="booksTableBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
